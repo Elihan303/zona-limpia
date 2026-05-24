@@ -26,10 +26,17 @@ export function OfficeInfo() {
             <div>
               <p className="font-medium">Teléfono</p>
               <a
-                href="tel:8296579315"
+                href="tel:8296590973"
                 className="text-muted-foreground hover:text-primary transition-colors"
               >
-                829-657-9315
+                829-659-0973
+              </a>
+              <br />
+              <a
+                href="tel:8296399315"
+                className="text-muted-foreground hover:text-primary transition-colors"
+              >
+                829-639-9315
               </a>
             </div>
           </li>

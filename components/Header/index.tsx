@@ -50,11 +50,18 @@ export function Header() {
           {/* Teléfono y CTA */}
           <div className="hidden md:flex items-center gap-4">
             <a
-              href="tel:8296579315"
+              href="tel:8296590973"
               className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
             >
               <Phone className="h-4 w-4" />
-              <span>829-657-9315</span>
+              <span>829-659-0973</span>
+            </a>
+            <a
+              href="tel:8296399315"
+              className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
+            >
+              <Phone className="h-4 w-4" />
+              <span>829-639-9315</span>
             </a>
             <Button
               asChild
@@ -103,11 +110,18 @@ export function Header() {
                 Contacto
               </Link>
               <a
-                href="tel:8296579315"
+                href="tel:8296590973"
                 className="flex items-center gap-2 text-sm text-muted-foreground"
               >
                 <Phone className="h-4 w-4" />
-                <span>829-657-9315</span>
+                <span>829-659-0973</span>
+              </a>
+              <a
+                href="tel:8296399315"
+                className="flex items-center gap-2 text-sm text-muted-foreground"
+              >
+                <Phone className="h-4 w-4" />
+                <span>829-639-9315</span>
               </a>
               <Button
                 asChild

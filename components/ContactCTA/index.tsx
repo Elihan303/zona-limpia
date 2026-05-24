@@ -20,9 +20,20 @@ export function ContactCTA() {
               variant="secondary"
               className="gap-2 bg-background text-foreground hover:bg-background/90"
             >
-              <a href="tel:8296579315">
+              <a href="tel:8296590973">
                 <Phone className="h-5 w-5" />
-                829-657-9315
+                829-659-0973
+              </a>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="secondary"
+              className="gap-2 bg-background text-foreground hover:bg-background/90"
+            >
+              <a href="tel:8296399315">
+                <Phone className="h-5 w-5" />
+                829-639-9315
               </a>
             </Button>
             <Button
