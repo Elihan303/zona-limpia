@@ -5,7 +5,7 @@ export enum CategoriesServices {
 }
 
 export const CategoriesServicesLabels: Record<CategoriesServices, string> = {
-  [CategoriesServices.water]: "Agua",
-  [CategoriesServices.sanitation]: "Saneamiento",
-  [CategoriesServices.reforms]: "Reforma",
+  [CategoriesServices.water]: "Agua y Saneamiento",
+  [CategoriesServices.sanitation]: "Limpieza Especializada",
+  [CategoriesServices.reforms]: "Construcción y Adecuación",
 };

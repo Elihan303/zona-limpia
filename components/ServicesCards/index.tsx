@@ -1,32 +1,35 @@
+import Link from "next/link";
 import { Droplets, SprayCan, Wrench } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 
 const services = [
   {
     icon: Droplets,
-    title: "Agua",
+    title: "Agua y Saneamiento",
     items: [
-      "Limpieza y desinfección de cisternas",
-      "Tratamiento de agua potable",
-      "Mantenimiento de sistemas hidráulicos",
+      "Perforación de pozos de agua y filtrantes",
+      "Venta e instalación de equipos de tratamiento de agua",
+      "Limpieza y desinfección de cisternas y aljibes",
+      "Limpieza de pozo séptico y trampa de grasa",
+      "Limpieza y destape de tuberías a presión",
     ],
   },
   {
     icon: SprayCan,
-    title: "Limpieza",
+    title: "Limpieza Especializada",
     items: [
-      "Limpieza profunda industrial",
-      "Desinfección de áreas comunes",
-      "Sanitización de espacios comerciales",
+      "Limpieza de ductos y campanas de grasa",
+      "Limpieza de tapizados industriales",
+      "Limpieza y pulido de pisos y revestimientos",
+      "Limpieza de cristales en altura",
+      "Limpieza gruesa y fina para entrega de obras civiles",
     ],
   },
   {
     icon: Wrench,
-    title: "Reformas",
+    title: "Construcción y Adecuación",
     items: [
-      "Remodelación de instalaciones",
-      "Reparación de infraestructura",
-      "Mejoras en sistemas sanitarios",
+      "Construcción, remodelación y adecuación de espacios",
     ],
   },
 ];
@@ -46,30 +49,29 @@ export function ServicesCards() {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {services.map((service, index) => (
-            <Card
-              key={index}
-              className="border-border hover:border-primary/50 transition-colors hover:shadow-lg"
-            >
-              <CardHeader>
-                <div className="p-3 bg-primary/10 rounded-lg w-fit mb-4">
-                  <service.icon className="h-8 w-8 text-primary" />
-                </div>
-                <CardTitle className="text-xl">{service.title}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-3">
-                  {service.items.map((item, idx) => (
-                    <li
-                      key={idx}
-                      className="flex items-start gap-2 text-muted-foreground"
-                    >
-                      <span className="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
+            <Link key={index} href="/servicios" className="block group">
+              <Card className="border-border hover:border-primary/50 transition-colors hover:shadow-lg h-full cursor-pointer">
+                <CardHeader>
+                  <div className="p-3 bg-primary/10 rounded-lg w-fit mb-4 group-hover:bg-primary/20 transition-colors">
+                    <service.icon className="h-8 w-8 text-primary" />
+                  </div>
+                  <CardTitle className="text-xl">{service.title}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-3">
+                    {service.items.map((item, idx) => (
+                      <li
+                        key={idx}
+                        className="flex items-start gap-2 text-muted-foreground"
+                      >
+                        <span className="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
+            </Link>
           ))}
         </div>
       </div>

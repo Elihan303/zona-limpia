@@ -4,29 +4,30 @@ import { Droplets, SprayCan, Wrench } from "lucide-react";
 export const categories = [
   {
     id: CategoriesServices.water,
-    title: "Agua",
+    title: "Agua y Saneamiento",
     icon: Droplets,
     description:
-      "Servicios profesionales de perforación, tratamiento y mantenimiento de sistemas de agua",
+      "Perforación, tratamiento, limpieza y mantenimiento de sistemas de agua y saneamiento",
   },
   {
     id: CategoriesServices.sanitation,
-    title: "Saneamiento",
+    title: "Limpieza Especializada",
     icon: SprayCan,
     description:
-      "Limpieza industrial especializada para todo tipo de instalaciones y superficies",
+      "Limpieza industrial especializada para ductos, tapizados, pisos, cristales y obras civiles",
   },
   {
     id: CategoriesServices.reforms,
-    title: "Reformas",
+    title: "Construcción y Adecuación",
     icon: Wrench,
-    description: "Construcción y mejoras en sistemas de drenaje y agua potable",
+    description:
+      "Construcción, remodelación y adecuación de espacios comerciales e industriales",
   },
 ];
 
 const WaterServices = [
   {
-    title: "Perforación de Pozos",
+    title: "Perforación de pozos de agua y filtrantes",
     description:
       "Servicio profesional de perforación de pozos de agua y filtrantes, con equipos especializados para garantizar el acceso a agua subterránea de calidad.",
     image: "/assets/well-drilling-truck.jpg",
@@ -34,7 +35,7 @@ const WaterServices = [
     category: CategoriesServices.water,
   },
   {
-    title: "Tratamiento de Agua",
+    title: "Venta e instalación de equipos de tratamiento de agua",
     description:
       "Venta e instalación de equipos de tratamiento de agua, incluyendo sistemas de filtración, purificación y potabilización para uso residencial e industrial.",
     image: "/assets/water-treatment-system.jpg",
@@ -42,7 +43,7 @@ const WaterServices = [
     category: CategoriesServices.water,
   },
   {
-    title: "Limpieza de Cisternas",
+    title: "Limpieza y desinfección de cisternas y aljibes",
     description:
       "Limpieza y desinfección profesional de cisternas y aljibes, garantizando agua potable segura y libre de contaminantes para su consumo.",
     image: "/assets/water-tank-cleaning-service.jpg",
@@ -50,7 +51,7 @@ const WaterServices = [
     category: CategoriesServices.water,
   },
   {
-    title: "Limpieza de pozo y trampa",
+    title: "Limpieza de pozo séptico y trampa de grasa",
     description:
       "Servicio de succión y mantenimiento preventivo de pozo séptico y trampa de grasa para evitar obstrucciones, malos olores y fallas en el sistema sanitario.",
     image: "/assets/water-storage-tank-maintenance.jpg",
@@ -58,7 +59,7 @@ const WaterServices = [
     category: CategoriesServices.water,
   },
   {
-    title: "Limpieza y destape de tuberías",
+    title: "Limpieza y destape de tuberías a presión",
     description:
       "Desobstrucción eficiente mediante equipos de alta presión, restaurando el flujo adecuado en redes sanitarias y pluviales.",
     image: "/assets/water-treatment-facility-professional.jpg",
@@ -68,7 +69,7 @@ const WaterServices = [
 ];
 const SanitationServices = [
   {
-    title: "Limpieza de Ductos y Campanas",
+    title: "Limpieza de ductos y campanas de grasa",
     description:
       "Servicio especializado de limpieza de ductos de ventilación y campanas de grasa para restaurantes, hoteles e industrias alimentarias.",
     image: "/assets/duct-cleaning-work.jpg",
@@ -100,7 +101,7 @@ const SanitationServices = [
     category: CategoriesServices.sanitation,
   },
   {
-    title: "Limpieza de Obras Civiles",
+    title: "Limpieza gruesa y fina para entrega de obras civiles",
     description:
       "Limpieza gruesa y fina para entrega de obras civiles, preparando espacios nuevos para su inauguración con los más altos estándares.",
     image: "/assets/cleaning-crew-team.jpg",
@@ -110,26 +111,10 @@ const SanitationServices = [
 ];
 const ReformsServices = [
   {
-    title: "Drenajes Pluviales",
+    title: "Construcción, remodelación y adecuación de espacios",
     description:
-      "Construcción y mantenimiento de sistemas de drenajes pluviales, asegurando el correcto manejo de aguas lluvia en su propiedad.",
+      "Construcción, remodelación y adecuación de espacios comerciales e industriales, garantizando funcionalidad, cumplimiento normativo y durabilidad.",
     image: "/assets/building-renovation-construction.jpg",
-    imagePosition: "center",
-    category: CategoriesServices.reforms,
-  },
-  {
-    title: "Remodelación de sistema de agua potable",
-    description:
-      "Optimización y renovación de redes de agua potable, mejorando eficiencia, presión y calidad del suministro.",
-    image: "/assets/boiler-maintenance.jpg",
-    imagePosition: "center",
-    category: CategoriesServices.reforms,
-  },
-  {
-    title: "Mejoras en sistemas sanitarios",
-    description:
-      "Adecuación y modernización de sistemas sanitarios para garantizar funcionalidad, cumplimiento normativo y durabilidad.",
-    image: "/assets/industrial-cleaning-professional-team.jpg",
     imagePosition: "center",
     category: CategoriesServices.reforms,
   },
