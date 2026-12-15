@@ -51,7 +51,7 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-2">
                 <MapPin className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                <span>Santo Domingo, República Dominicana</span>
+                <span>Punta Cana, República Dominicana</span>
               </li>
             </ul>
           </div>

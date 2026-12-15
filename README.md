@@ -1,46 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Zona Limpia
 
-## Getting Started
+Sitio de Zona Limpia desarrollado con Next.js y publicado como archivos estáticos en Bluehost Choice Plus. El formulario de cotización envía los mensajes por Resend mediante `enviar-contacto.php`. El hosting ejecuta PHP con cURL y sirve el resto del sitio desde la carpeta pública.
 
-First, run the development server:
+## Desarrollo y compilación
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
+Usa Node.js 20.9 o superior y pnpm.
+
+```sh
+pnpm install --frozen-lockfile
 pnpm dev
-# or
-bun dev
+pnpm build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`pnpm dev` muestra la interfaz en `http://localhost:3000`. Ejecuta `pnpm build` por separado para generar `out/`. La exportación crea un `index.html` en cada ruta, incluye las imágenes y el PDF, y copia el endpoint PHP. La fuente Geist se carga desde los archivos incluidos en Next.js.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Para probar el formulario localmente, configura el INI privado junto a `out/` y ejecuta `php -S 127.0.0.1:8080 -t out` con PHP y cURL instalados. Abre `http://127.0.0.1:8080/contacto/`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Primera publicación en Bluehost
 
-## Learn More
+1. En **cPanel → Domains → Manage**, anota el **Document Root** actual del dominio. Si hay una web WordPress activa, conserva esa carpeta y respalda sus archivos y su base de datos antes del cambio.
+2. Crea una carpeta nueva desde **File Manager → public_html → + Folder**, por ejemplo `public_html/zonalimpia-nuevo`. Comprime el **contenido** de `out/`, sube el ZIP a esa carpeta y usa **Extract**. Comprueba que `index.html`, `_next/`, `assets/`, `servicios/`, `contacto/` y `enviar-contacto.php` queden directamente dentro. Retira el ZIP de la carpeta pública una vez extraído.
+3. Configura el formulario siguiendo la sección de abajo. Después vuelve a **Domains → Manage**, indica `public_html/zonalimpia-nuevo` en **New Document Root** y pulsa **Update**. Este paso cambia qué carpeta sirve el dominio. Conserva los registros DNS de correo.
+4. Abre el dominio por HTTPS y verifica Inicio, Servicios, Contacto y la descarga del PDF. Envía una cotización de prueba, comprueba que llegue al buzón y verifica que **Responder** use la dirección del remitente. Si necesitas volver a la web anterior, restaura el **Document Root** anotado en el paso 1.
 
-To learn more about Next.js, take a look at the following resources:
+## Configurar el formulario en Bluehost
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+En **File Manager → Home**, crea `zona-limpia-contact.ini` en el directorio de la cuenta, al mismo nivel que `public_html` y fuera de toda raíz pública. Usa estos valores de ejemplo como plantilla y sustitúyelos únicamente en el archivo privado del servidor.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```ini
+RESEND_API_KEY = "CLAVE_DE_ENVIO_DE_RESEND"
+CONTACT_EMAIL = "cotizaciones@example.com"
+```
 
-## Publicar en Bluehost Choice Plus
+La clave necesita permiso para enviar desde el dominio verificado en Resend que usa el remitente de `enviar-contacto.php`. Mantén el INI, los archivos `.env` y los respaldos de WordPress fuera del ZIP, de Git y de las carpetas públicas.
 
-1. Ejecuta `pnpm install --frozen-lockfile` y `pnpm build`. El resultado se genera en `out/`.
-2. En cPanel, revisa **Domains → Document Root** para localizar la raíz de `zonalimpia.com.do`. Respalda la web actual y sube el **contenido** de `out/` a esa raíz. Si conservas un `.htaccess` de WordPress, revisa las reglas de reescritura y conserva la configuración de HTTPS y PHP.
-3. Crea `zona-limpia-contact.ini` en el directorio padre de la raíz web, fuera de cualquier carpeta pública. Si la raíz es `/home/tu_usuario/public_html`, el archivo va en `/home/tu_usuario/zona-limpia-contact.ini`. Si el directorio padre también es público, ajusta `$configPath` en `public/enviar-contacto.php` a una ruta privada absoluta y recompila.
+En el `enviar-contacto.php` desplegado, ajusta `$configPath` a la ubicación del INI. Para la estructura **Home → public_html → zonalimpia-nuevo**, usa esta línea en **File Manager → Edit**.
 
-   ```ini
-   RESEND_API_KEY = "re_TU_CLAVE"
-   CONTACT_EMAIL = "ventas@zonalimpia.com.do"
-   ```
+```php
+$configPath = dirname(__DIR__, 2) . '/zona-limpia-contact.ini';
+```
 
-   Usa una clave de Resend con permiso para enviar desde `contacto.zonalimpia.com.do`. PHP requiere la extensión cURL. Mantén el INI fuera de Git y del paquete público.
-4. Comprueba Inicio, Servicios, Contacto y la descarga del PDF. Envía una cotización de prueba y verifica que llegue al buzón y que se pueda responder al remitente. Este despliegue no requiere cambiar los registros de correo.
+Si tu raíz web está directamente en `public_html`, basta con `dirname(__DIR__)`. En ambos casos el INI queda en **Home**.
 
-Para probar el formulario localmente, guarda el INI junto a `out/`, ejecuta `php -S 127.0.0.1:8080 -t out` y abre `http://127.0.0.1:8080`. `pnpm dev` sirve para editar la interfaz y no ejecuta PHP.
+## Publicar actualizaciones
+
+Para cambios de contenido, como la dirección del pie de página, ejecuta `pnpm build` y prepara un ZIP con los archivos generados **sin incluir `enviar-contacto.php`**. Súbelo a la raíz web activa y extrae los archivos encima de la versión anterior. Así se conservan la ruta privada y la configuración del formulario de Bluehost. Verifica el cambio en el dominio público.
+
+Si una actualización también modifica el PHP, revisa y conserva el valor de `$configPath` al reemplazar el endpoint y vuelve a probar el formulario.
