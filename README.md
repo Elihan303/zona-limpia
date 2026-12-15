@@ -29,8 +29,18 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Publicar en Bluehost Choice Plus
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Ejecuta `pnpm install --frozen-lockfile` y `pnpm build`. El resultado se genera en `out/`.
+2. En cPanel, revisa **Domains → Document Root** para localizar la raíz de `zonalimpia.com.do`. Respalda la web actual y sube el **contenido** de `out/` a esa raíz. Si conservas un `.htaccess` de WordPress, revisa las reglas de reescritura y conserva la configuración de HTTPS y PHP.
+3. Crea `zona-limpia-contact.ini` en el directorio padre de la raíz web, fuera de cualquier carpeta pública. Si la raíz es `/home/tu_usuario/public_html`, el archivo va en `/home/tu_usuario/zona-limpia-contact.ini`. Si el directorio padre también es público, ajusta `$configPath` en `public/enviar-contacto.php` a una ruta privada absoluta y recompila.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+   ```ini
+   RESEND_API_KEY = "re_TU_CLAVE"
+   CONTACT_EMAIL = "ventas@zonalimpia.com.do"
+   ```
+
+   Usa una clave de Resend con permiso para enviar desde `contacto.zonalimpia.com.do`. PHP requiere la extensión cURL. Mantén el INI fuera de Git y del paquete público.
+4. Comprueba Inicio, Servicios, Contacto y la descarga del PDF. Envía una cotización de prueba y verifica que llegue al buzón y que se pueda responder al remitente. Este despliegue no requiere cambiar los registros de correo.
+
+Para probar el formulario localmente, guarda el INI junto a `out/`, ejecuta `php -S 127.0.0.1:8080 -t out` y abre `http://127.0.0.1:8080`. `pnpm dev` sirve para editar la interfaz y no ejecuta PHP.

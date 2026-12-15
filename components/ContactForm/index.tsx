@@ -26,12 +26,13 @@ export function ContactForm() {
     };
 
     try {
-      const res = await fetch("/api/send", {
+      const res = await fetch("/enviar-contacto.php", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       });
-      if (!res.ok) throw new Error("Error al enviar el mensaje");
+      const result = await res.json();
+      if (!res.ok || result.ok !== true) throw new Error("Error al enviar el mensaje");
       setIsSubmitted(true);
     } catch {
       setError("Hubo un problema al enviar tu mensaje. Intenta de nuevo.");
@@ -62,13 +63,14 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form method="post" onSubmit={handleSubmit} className="space-y-6">
       <div className="space-y-2">
         <Label htmlFor="company">Nombre de la Empresa</Label>
         <Input
           id="company"
           name="company"
           placeholder="Tu empresa"
+          maxLength={160}
           required
           className="bg-background"
         />
@@ -80,6 +82,7 @@ export function ContactForm() {
           id="email"
           name="email"
           type="email"
+          maxLength={254}
           placeholder="correo@empresa.com"
           required
           className="bg-background"
@@ -92,6 +95,7 @@ export function ContactForm() {
           id="subject"
           name="subject"
           placeholder="¿En qué podemos ayudarte?"
+          maxLength={180}
           required
           className="bg-background"
         />
@@ -104,6 +108,7 @@ export function ContactForm() {
           name="description"
           placeholder="Cuéntanos más sobre tu consulta o necesidad..."
           rows={5}
+          maxLength={4000}
           required
           className="bg-background resize-none"
         />
